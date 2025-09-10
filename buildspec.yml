@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: 11
+  pre_build:
+    commands:
+      - echo "Pre-build phase"
+      # Add any pre-build commands here
+  build:
+    commands:
+      - echo "Build phase"
+      - mvn clean install
+      # Add any additional build commands here
+  post_build:
+    commands:
+      - mv appspec.yml build/
+      - mv scripts/ build/
+      # Add any post-build commands here
+
+artifacts:
+  files: target/FleetManagement-0.0.1-SNAPSHOT.jar
